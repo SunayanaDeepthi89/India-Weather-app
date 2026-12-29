@@ -1,0 +1,243 @@
+/* Reset small browser defaults for clean spacing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Soft sky-blue background and centered layout */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  color: #1e293b;
+  background: linear-gradient(160deg, #dbeafe 0%, #eff6ff 50%, #f8fafc 100%);
+}
+
+/* Main container */
+.app {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Page title section */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* Controls card (dropdowns + button) */
+.controls {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.field select:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+  border-color: #2563eb;
+}
+
+/* Primary button */
+#refresh-btn {
+  margin-top: 4px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#refresh-btn:hover {
+  background-color: #1d4ed8;
+}
+
+#refresh-btn:active {
+  transform: scale(0.99);
+}
+
+/* Status message (loading or error) */
+.status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.95rem;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Weather display card */
+.card {
+  margin-top: 18px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-top h2 {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.desc {
+  margin-top: 4px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.unit-btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.unit-btn:hover {
+  background: #dbeafe;
+}
+
+/* Big temperature row */
+.main-temp {
+  margin: 22px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.temp {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 3-column weather details grid */
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.detail-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.detail-box .label {
+  display: block;
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.detail-box strong {
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.updated {
+  margin-top: 16px;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Footer note */
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.footer a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Make the details grid stack nicely on very narrow screens */
+@media (max-width: 420px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .card-top {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Weather App</title>
+  <!-- Link to our CSS styling file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>India Weather App</h1>
+      <p class="subtitle">Pick a state or union territory to check live weather.</p>
+    </header>
+
+    <!-- Location selection controls -->
+    <section class="controls" aria-label="Choose a location">
+      <div class="field">
+        <label for="state-select">State / Union Territory</label>
+        <select id="state-select"></select>
+      </div>
+
+      <div class="field">
+        <label for="city-select">City</label>
+        <select id="city-select"></select>
+      </div>
+
+      <button id="refresh-btn" type="button">Get Weather</button>
+    </section>
+
+    <!-- Loading message (hidden by default) -->
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <!-- Weather result card -->
+    <section id="weather-card" class="card" aria-label="Current weather" hidden>
+      <div class="card-top">
+        <div>
+          <h2 id="location-name">--</h2>
+          <p id="weather-desc" class="desc">--</p>
+        </div>
+        <button id="unit-toggle" class="unit-btn" type="button" title="Switch temperature unit">
+          Switch to °F
+        </button>
+      </div>
+
+      <div class="main-temp">
+        <span id="weather-icon" class="icon" aria-hidden="true">☀️</span>
+        <span id="temperature" class="temp">--°C</span>
+      </div>
+
+      <div class="details">
+        <div class="detail-box">
+          <span class="label">Feels like</span>
+          <strong id="feels-like">--</strong>
+        </div>
+        <div class="detail-box">
+          <span class="label">Humidity</span>
+          <strong id="humidity">--</strong>
+        </div>
+        <div class="detail-box">
+          <span class="label">Wind speed</span>
+          <strong id="wind-speed">--</strong>
+        </div>
+      </div>
+
+      <p id="updated-time" class="updated">--</p>
+    </section>
+
+    <footer class="footer">
+      Weather data provided by
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      (free, no API key required).
+    </footer>
+  </main>
+
+  <!-- Link to our JavaScript logic file -->
+  <script src="script.js"></script>
+</body>
+</html>
